@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUKO — Bespoke AI Automation &amp; Intelligent Systems</title>
+  <meta name="description" content="Duko is a two-person AI automation engineering studio building autonomous registration systems for gyms, Tender AI for construction, and custom AI pipelines for every industry." />
+
+  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              accent: '#10b981',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Subtle architectural grid background */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(120, 120, 140, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 120, 140, 0.08) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #6366f1;
+      height: 18px;
+      width: 18px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Smooth reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#09090b] dark:text-zinc-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80" aria-hidden="true">
+    <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-indigo-500/20 to-emerald-400/20 opacity-60 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-[#09090b]/80 backdrop-blur-xl transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Logo: DUKO -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Geometric Monochrome Mark -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4h6a7 7 0 0 1 0 16H5V4z" />
+              <circle cx="11" cy="12" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white">DUKO</span>
+          <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+            AI LABS
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-zinc-400">
+          <a href="#products" class="hover:text-slate-900 dark:hover:text-white transition-colors">Flagship Products</a>
+          <a href="#solutions" class="hover:text-slate-900 dark:hover:text-white transition-colors">All Industries</a>
+          <a href="#roi-calculator" class="hover:text-slate-900 dark:hover:text-white transition-colors">ROI Estimator</a>
+          <a href="#process" class="hover:text-slate-900 dark:hover:text-white transition-colors">How We Work</a>
+          <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About Us</a>
+        </nav>
+
+        <!-- Right Actions: Theme Switch + CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- Light / Dark Mode Toggle Switch -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Light and Dark Mode"
+            class="relative inline-flex h-9 w-16 items-center rounded-full bg-slate-200 dark:bg-zinc-800 p-1 transition-colors duration-300 border border-slate-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <span class="sr-only">Toggle theme</span>
+            <!-- Sun Icon (Left) -->
+            <span class="flex items-center justify-center w-6 h-6 text-amber-500 z-10">
+              <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+            </span>
+            <!-- Moon Icon (Right) -->
+            <span class="flex items-center justify-center w-6 h-6 text-indigo-400 ml-auto z-10">
+              <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+            </span>
+            <!-- Sliding Pill -->
+            <span
+              id="theme-toggle-thumb"
+              class="absolute left-1 top-1 h-6.5 w-6.5 w-[26px] h-[26px] rounded-full bg-white dark:bg-zinc-950 shadow-md transform transition-transform duration-300 translate-x-7 dark:translate-x-7"
+            ></span>
+          </button>
+
+          <!-- Primary CTA -->
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 transition-all shadow-sm"
+          >
+            <span>Book a Call</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="md:hidden p-2.5 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+            <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] px-4 pt-3 pb-6 space-y-2">
+      <a href="#products" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800/70">Flagship Products</a>
+      <a href="#solutions" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800/70">All Industries</a>
+      <a href="#roi-calculator" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800/70">ROI Estimator</a>
+      <a href="#process" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800/70">How We Work</a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800/70">About Us (Team of 2)</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition-colors">
+          <span>Book a Discovery Call</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative bg-grid-pattern border-b border-slate-200/70 dark:border-zinc-800/70 pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-mono font-medium text-slate-700 dark:text-zinc-300">
+              2-Engineer AI Studio • Accepting Q4/Q1 Builds
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+            We engineer <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400">autonomous AI systems</span> that eliminate manual work.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+            Duko is a high-velocity, two-person AI automation engineering team. From <strong class="font-semibold text-slate-900 dark:text-zinc-200">zero-touch gym registration pipelines</strong> and <strong class="font-semibold text-slate-900 dark:text-zinc-200">Tender AI for construction</strong> to custom AI workflows in any sector—we ship production intelligence without agency bloat.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a
+              href="#products"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 transition-all"
+            >
+              <span>Explore Our Systems</span>
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white border border-slate-300 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-all"
+            >
+              <span>Start a Custom Project</span>
+              <i data-lucide="terminal" class="w-4 h-4 text-indigo-500"></i>
+            </a>
+          </div>
+
+          <!-- Key Trust / Engineering Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-zinc-800/80 max-w-xl">
+            <div>
+              <p class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">2x</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400">Direct Senior Builders</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">&lt;1.2s</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400">Auto-Onboarding Speed</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">100%</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400">Cross-Industry Ready</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Live AI Workflow Terminal Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 backdrop-blur-xl shadow-2xl overflow-hidden animate-float">
+            <!-- Terminal Header -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-zinc-800 bg-slate-100/80 dark:bg-zinc-950/80">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 text-xs font-mono text-slate-500 dark:text-zinc-400">duko-core-engine v2.4</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                LIVE TELEMETRY
+              </span>
+            </div>
+
+            <!-- Interactive Live Pipeline Switcher inside Terminal -->
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-zinc-400">
+                <span>ACTIVE PIPELINES</span>
+                <button id="simulate-event-btn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 font-semibold">
+                  <i data-lucide="play" class="w-3 h-3"></i> Trigger Event
+                </button>
+              </div>
+
+              <!-- Pipeline Card 1: Gym Auto-Registration -->
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200/80 dark:border-zinc-800 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                      <i data-lucide="dumbbell" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-900 dark:text-white">Gym Auto-Registration OS</p>
+                      <p class="text-[11px] text-slate-500 dark:text-zinc-400">ID OCR + Waiver + Access QR</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">0.42s</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full w-full rounded-full"></div>
+                </div>
+              </div>
+
+              <!-- Pipeline Card 2: Tender AI -->
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200/80 dark:border-zinc-800 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                      <i data-lucide="hard-hat" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-900 dark:text-white">Tender AI Risk Scanner</p>
+                      <p class="text-[11px] text-slate-500 dark:text-zinc-400">BOQ Parsing + Clause Risk Score</p>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">BETA SOON</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-indigo-500 h-full w-[86%] rounded-full"></div>
+                </div>
+              </div>
+
+              <!-- Live Execution Log Output -->
+              <div class="rounded-xl bg-slate-900 dark:bg-black p-3.5 font-mono text-[11px] text-zinc-300 space-y-1.5 border border-zinc-800">
+                <div class="flex items-center justify-between text-zinc-500 border-b border-zinc-800 pb-1">
+                  <span>STREAM LOG</span>
+                  <span id="log-timestamp">JUST NOW</span>
+                </div>
+                <div id="terminal-logs" class="space-y-1 max-h-28 overflow-y-auto">
+                  <p class="text-emerald-400">✓ [GYM-REG] Member #4092 verified, Stripe billed, QR sent.</p>
+                  <p class="text-indigo-400">⚡ [TENDER-AI] Parsed 142-page RFP; 3 penalty clauses flagged.</p>
+                  <p class="text-zinc-400">→ [CUSTOM-ERP] Synced 68 invoices to warehouse ledger.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLAGSHIP PRODUCTS & INDUSTRY SOLUTIONS ================= -->
+  <section id="products" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl space-y-4 mb-12 reveal">
+        <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <i data-lucide="cpu" class="w-4 h-4"></i> Flagship Systems &amp; Verticals
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
+          Purpose-built AI products &amp; tailored automation.
+        </h2>
+        <p class="text-base sm:text-lg text-slate-600 dark:text-zinc-400">
+          We build specialized vertical platforms for <strong class="text-slate-900 dark:text-zinc-200">Gyms</strong> and <strong class="text-slate-900 dark:text-zinc-200">Construction</strong>, alongside custom AI automation engines for any business workflow.
+        </p>
+      </div>
+
+      <!-- Interactive Category Tabs -->
+      <div class="flex flex-wrap gap-2.5 mb-10 reveal" role="tablist" aria-label="Industry Solutions">
+        <button
+          type="button"
+          data-tab="gym"
+          class="tab-btn active-tab inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white dark:bg-white dark:text-zinc-950 shadow-sm"
+        >
+          <i data-lucide="dumbbell" class="w-4 h-4"></i>
+          <span>Gyms &amp; Fitness (Auto-Registration)</span>
+        </button>
+        <button
+          type="button"
+          data-tab="construction"
+          class="tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/50"
+        >
+          <i data-lucide="hard-hat" class="w-4 h-4"></i>
+          <span>Construction (Tender AI)</span>
+          <span class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">COMING SOON</span>
+        </button>
+        <button
+          type="button"
+          data-tab="custom"
+          class="tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/50"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Custom AI (Every Field)</span>
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: GYM AUTO-REGISTRATION SYSTEM -->
+      <div id="panel-gym" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-8 shadow-sm">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> PRODUCTION READY • FITNESS TECH
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+              Autonomous Gym Member Registration &amp; Ops System
+            </h3>
+            <p class="text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Eliminate front-desk queues, paper forms, and manual CRM entry. Prospective members scan a QR code or register online—our AI verifies identity, signs digital liability waivers, processes recurring billing, and provisions door/turnstile access automatically.
+            </p>
+
+            <!-- Feature Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="scan-face" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Instant ID &amp; Lead Capture</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">AI extracts member details in seconds from mobile or kiosk.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="file-signature" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Auto-Waivers &amp; Billing</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Legally binding e-signatures &amp; automated subscription setup.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="qr-code" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">24/7 Access Provisioning</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Instant digital keycard/QR issued via WhatsApp &amp; SMS.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="bell-ring" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">AI Churn &amp; Renewal Engine</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Automated check-ins when member attendance drops.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
+            <a href="#contact" onclick="selectInquiryTopic('Gym Auto-Registration System')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+              <span>Deploy for Your Gym</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Integrates with Stripe, WhatsApp &amp; Gym CRMs</span>
+          </div>
+        </div>
+
+        <!-- Interactive Gym Flow Visualizer -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900/40 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">Live Onboarding Flow</span>
+              <button type="button" id="run-gym-demo" class="text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 hover:border-emerald-500 transition-colors">
+                Simulate Signup
+              </button>
+            </div>
+
+            <div class="space-y-4" id="gym-flow-steps">
+              <!-- Step 1 -->
+              <div class="gym-step flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-500/40 shadow-sm transition-all">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono text-xs font-bold">01</div>
+                <div class="flex-1">
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Walk-in / Ad Lead Captured</p>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400">QR scan or Instagram lead triggers AI concierge</p>
+                </div>
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="gym-step flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm transition-all">
+                <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono text-xs font-bold">02</div>
+                <div class="flex-1">
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">AI Verification &amp; Waiver</p>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400">Health questionnaire &amp; digital waiver auto-signed</p>
+                </div>
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="gym-step flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm transition-all">
+                <div class="w-9 h-9 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center font-mono text-xs font-bold">03</div>
+                <div class="flex-1">
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Payment + Door Access Pass</p>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400">Membership billed &amp; turnstile QR delivered</p>
+                </div>
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+            <span class="text-xs font-medium text-emerald-800 dark:text-emerald-300">Average Staff Time Required:</span>
+            <span class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">0 Minutes (100% Auto)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 2: CONSTRUCTION — TENDER AI (ON THE WAY) -->
+      <div id="panel-construction" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 rounded-2xl border border-indigo-500/30 dark:border-indigo-500/30 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-8 shadow-sm">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              <i data-lucide="rocket" class="w-3.5 h-3.5"></i> IN ACTIVE DEVELOPMENT • EARLY ACCESS
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+              Tender AI — Intelligent Tender &amp; Risk Management for Construction
+            </h3>
+            <p class="text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Construction teams lose hundreds of hours manually reviewing massive RFP documents, BOQs, and hidden contractual liabilities. <strong class="text-slate-900 dark:text-white">Tender AI</strong> ingests complex tender packages in minutes, flags commercial &amp; legal risks, and structures winning bid checklists.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="shield-alert" class="w-5 h-5 text-indigo-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Automated Risk Management</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Detects liquidated damages, tight timelines &amp; liability traps.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5 text-indigo-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">BOQ &amp; Spec Extraction</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Parses multi-hundred-page PDFs into structured cost items.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="check-square" class="w-5 h-5 text-indigo-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Compliance Matrix Builder</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Never miss a mandatory certificate, bond, or submission form.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="gauge" class="w-5 h-5 text-indigo-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Go / No-Go Bid Scoring</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Instant executive summary scoring margin potential vs. risk.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Tender AI Early Access Waitlist -->
+          <div class="pt-4 border-t border-slate-200 dark:border-zinc-800">
+            <form id="tender-waitlist-form" class="flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                required
+                placeholder="Enter work email for Tender AI early access..."
+                class="flex-1 px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shrink-0">
+                <span>Join Pilot Waitlist</span>
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </button>
+            </form>
+            <p id="tender-waitlist-msg" class="hidden mt-2 text-xs font-medium text-emerald-600 dark:text-emerald-400"></p>
+          </div>
+        </div>
+
+        <!-- Tender AI Risk Analyzer Preview Card -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900/40 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">Tender AI Preview</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400">RISK SCORE: MEDIUM</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-zinc-800 pb-2.5">
+                <div>
+                  <p class="text-xs font-mono text-slate-400">DOCUMENT ANALYZED</p>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Metro_Commercial_Tower_RFP.pdf</p>
+                </div>
+                <span class="text-xs font-mono text-slate-500">218 Pages</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300">
+                  <strong>High Risk (Clause 14.2):</strong> Uncapped delay penalty of 0.5% per day after milestone 3.
+                </div>
+                <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300">
+                  <strong>BOQ Notice:</strong> Structural steel pricing fixed for 180 days without escalation index.
+                </div>
+                <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+                  <strong>Compliance Ready:</strong> 14/14 mandatory ISO &amp; safety documents matched.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-between">
+            <span class="text-xs font-medium text-indigo-900 dark:text-indigo-300">Tender Review Time Reduced By:</span>
+            <span class="font-mono font-bold text-sm text-indigo-600 dark:text-indigo-400">Up to 85%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 3: CUSTOM AI AUTOMATION (EVERY FIELD) -->
+      <div id="panel-custom" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-8 shadow-sm">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> INDUSTRY-AGNOSTIC ENGINEERING
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+              Bespoke AI Automation for Any Industry or Workflow
+            </h3>
+            <p class="text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Your business shouldn't bend to rigid off-the-shelf software. Whatever sector you operate in—logistics, real estate, healthcare, finance, e-commerce, or legal—we architect custom AI agents and data pipelines tailored around your exact operations.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="bot" class="w-5 h-5 text-violet-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Custom AI Agents &amp; Copilots</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Trained on your internal SOPs, databases, and client knowledge.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="file-search" class="w-5 h-5 text-violet-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Intelligent Document Processing</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Automate invoices, contracts, claims, and compliance audits.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="workflow" class="w-5 h-5 text-violet-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">End-to-End CRM/ERP Sync</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Connect email, WhatsApp, Slack, spreadsheets, and legacy ERPs.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+                <i data-lucide="bar-chart-3" class="w-5 h-5 text-violet-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Automated BI &amp; Reporting</h4>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Real-time executive dashboards generated without manual CSVs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
+            <a href="#contact" onclick="selectInquiryTopic('Custom AI Automation (Other Industry)')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-violet-600 hover:bg-violet-500 text-white transition-colors">
+              <span>Scope Your Custom Automation</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Python • LLMs • RAG • APIs • Webhooks</span>
+          </div>
+        </div>
+
+        <!-- Tech Stack & Capabilities Matrix -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900/40 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">Our Engineering Stack</span>
+            <h4 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1">Built for speed, reliability &amp; scale</h4>
+            <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">We combine frontier LLMs with deterministic code so your automations never hallucinate on critical operations.</p>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-5 font-mono text-xs">
+              <div class="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span> OpenAI / Claude / Gemini
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Python &amp; FastAPI
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-violet-500"></span> Vector RAG Pipelines
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span> n8n / Custom Webhooks
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span> OCR &amp; PDF Parsers
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span> WhatsApp &amp; Voice AI
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs text-slate-600 dark:text-zinc-300">
+            "If a human repeats a digital task more than 5 times a week, Duko can automate it."
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CROSS-INDUSTRY CAPABILITIES GRID ================= -->
+  <section id="solutions" class="py-20 bg-slate-100/70 dark:bg-zinc-950/60 border-y border-slate-200/80 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-14 reveal">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Full-Spectrum Automation</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+          AI automation across every department
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400">
+          Beyond our flagship Gym and Construction tools, we deploy modular AI systems across operations, sales, and back-office teams.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <!-- Card 1 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/40 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Zero-Touch Onboarding</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Automated client, member, or vendor intake with instant KYC/ID extraction, contract generation, and account provisioning.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/40 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Tender, Contract &amp; Risk AI</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Deep document intelligence that audits RFPs, supplier contracts, and regulatory filings to surface hidden financial risks.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/40 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+            <i data-lucide="message-square-code" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">24/7 Omnichannel AI Agents</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Smart booking, qualification, and support agents across WhatsApp, web chat, and email connected directly to your calendar &amp; CRM.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/40 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+            <i data-lucide="receipt" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Finance &amp; Invoice Automation</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Extract line-items from receipts, purchase orders, and subcontractor bills—auto-reconciling with your accounting software.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/40 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+            <i data-lucide="database-zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Internal Knowledge Search (RAG)</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Give your team an instant private AI assistant that answers technical, policy, or project questions from company docs.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/40 transition-all group">
+          <div class="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+            <i data-lucide="git-merge" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Bespoke API &amp; Legacy Bridges</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            We write clean custom middleware to connect modern AI models with legacy industry databases that lack native integrations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE ROI / TIME-SAVED CALCULATOR ================= -->
+  <section id="roi-calculator" class="py-20 sm:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-6 sm:p-10 lg:p-12 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Interactive Impact Estimator</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
+                Calculate your monthly automation ROI
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 mt-1">
+                Adjust your industry and weekly manual admin hours to see what Duko reclaims for your team.
+              </p>
+            </div>
+
+            <!-- Industry Selector Pills -->
+            <div class="space-y-2">
+              <label class="block text-xs font-mono uppercase text-slate-500 dark:text-zinc-400">1. Select Your Sector</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-roi-sector="gym" class="roi-sector-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition-all">
+                  Gym / Fitness
+                </button>
+                <button type="button" data-roi-sector="construction" class="roi-sector-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition-all">
+                  Construction
+                </button>
+                <button type="button" data-roi-sector="other" class="roi-sector-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition-all">
+                  Other B2B
+                </button>
+              </div>
+            </div>
+
+            <!-- Slider 1: Weekly Manual Hours -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-sm">
+                <label for="hours-slider" class="font-medium text-slate-700 dark:text-zinc-300">Weekly manual admin / registration / tender hours</label>
+                <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400"><span id="hours-value">25</span> hrs/wk</span>
+              </div>
+              <input id="hours-slider" type="range" min="5" max="120" value="25" class="w-full bg-slate-200 dark:bg-zinc-800 rounded-lg" />
+            </div>
+
+            <!-- Slider 2: Avg Hourly Operational Cost -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-sm">
+                <label for="rate-slider" class="font-medium text-slate-700 dark:text-zinc-300">Average staff hourly cost ($ USD)</label>
+                <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">$<span id="rate-value">35</span>/hr</span>
+              </div>
+              <input id="rate-slider" type="range" min="15" max="150" value="35" class="w-full bg-slate-200 dark:bg-zinc-800 rounded-lg" />
+            </div>
+          </div>
+
+          <!-- Output Metrics Box -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-900 dark:bg-zinc-950 text-white p-6 sm:p-8 border border-zinc-800 space-y-6">
+            <div>
+              <p class="text-xs font-mono text-zinc-400 uppercase">Estimated Annual Savings</p>
+              <p id="annual-savings" class="font-display font-bold text-4xl sm:text-5xl text-emerald-400 mt-1">$36,400</p>
+              <p class="text-xs text-zinc-400 mt-1">Based on 80% average workflow automation efficiency</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-800">
+              <div>
+                <p class="text-xs font-mono text-zinc-400">HOURS RECLAIMED</p>
+                <p class="font-display font-bold text-2xl text-white mt-0.5"><span id="monthly-hours">86</span> hrs/mo</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-zinc-400">ERROR REDUCTION</p>
+                <p class="font-display font-bold text-2xl text-indigo-400 mt-0.5">~99.2%</p>
+              </div>
+            </div>
+
+            <a href="#contact" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors">
+              <span>Automate These Hours</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW WE WORK (PROCESS) ================= -->
+  <section id="process" class="py-20 bg-slate-100/70 dark:bg-zinc-950/60 border-y border-slate-200/80 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl space-y-3 mb-14 reveal">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Execution Velocity</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+          From bottleneck to live AI in weeks, not quarters.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+        <!-- Step 01 -->
+        <div class="relative p-7 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">STEP 01</span>
+            <i data-lucide="search-check" class="w-5 h-5 text-slate-400"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Workflow Audit &amp; Blueprint</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            We map your current registration, tender review, or operational bottlenecks and deliver a clear technical architecture with fixed ROI targets.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="relative p-7 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">STEP 02</span>
+            <i data-lucide="code-2" class="w-5 h-5 text-slate-400"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Rapid AI Engineering</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Our two-engineer team builds, tests, and integrates your AI models, OCR parsers, and webhooks directly with your existing tools.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="relative p-7 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">STEP 03</span>
+            <i data-lucide="rocket" class="w-5 h-5 text-slate-400"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Production Launch &amp; Scale</h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            We deploy to production with full monitoring, team training, and ongoing optimization as your volume scales.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT US (TEAM OF TWO) ================= -->
+  <section id="about" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Why Duko</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white leading-tight">
+            Two dedicated builders. Zero agency overhead.
+          </h2>
+          <p class="text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Traditional agencies pass your project through layers of account managers and junior contractors. At <strong class="text-slate-900 dark:text-white">Duko</strong>, you work directly with the two core engineers designing, coding, and deploying your AI infrastructure.
+          </p>
+          <ul class="space-y-3 text-sm text-slate-700 dark:text-zinc-300">
+            <li class="flex items-center gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+              <span>Direct Slack/WhatsApp access to the engineers writing your code</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+              <span>Battle-tested domain expertise in Gyms, Construction &amp; B2B Ops</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+              <span>You own 100% of your custom workflows, data pipelines &amp; IP</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Two Co-Founders / Engineers Cards -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Co-Founder 1 -->
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
+              01
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Co-Founder &amp; AI Architect</h3>
+              <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mt-0.5">LLM Systems • Tender AI • Risk Engines</p>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Specializes in document intelligence, multi-agent reasoning, and high-accuracy extraction pipelines for complex industries.
+            </p>
+          </div>
+
+          <!-- Co-Founder 2 -->
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
+              02
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Co-Founder &amp; Systems Lead</h3>
+              <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">Full-Stack • Gym OS • Workflow APIs</p>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Specializes in real-time onboarding automation, hardware/access integrations, payment rails, and scalable cloud backends.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section id="contact" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-zinc-950/80 border-t border-slate-200/80 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 reveal">
+        
+        <!-- Left Contact Info -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="space-y-4">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Start a Conversation</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+              Ready to automate your operations?
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Whether you want to deploy our <strong class="text-slate-900 dark:text-white">Gym Auto-Registration System</strong>, get early access to <strong class="text-slate-900 dark:text-white">Tender AI</strong>, or build custom AI automation for your business—reach out directly.
+            </p>
+          </div>
+
+          <!-- Direct Contact Details Cards -->
+          <div class="space-y-3.5">
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-mono text-slate-500 dark:text-zinc-400">EMAIL US DIRECTLY</p>
+                <a href="mailto:hello@duko.ai" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-500 truncate block">hello@duko.ai</a>
+              </div>
+              <button type="button" id="copy-email-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-indigo-500 hover:text-white transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-500 dark:text-zinc-400">PHONE / WHATSAPP</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">+1 (555) 234-8910</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+              <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-500 dark:text-zinc-400">AVAILABILITY</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">Worldwide Remote • Response &lt; 12 hrs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Project Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 lg:p-10 shadow-lg">
+            <form id="contact-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs font-mono uppercase text-slate-600 dark:text-zinc-400 mb-2">Your Name *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="Alex Mercer"
+                    class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-mono uppercase text-slate-600 dark:text-zinc-400 mb-2">Work Email *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="alex@company.com"
+                    class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="company" class="block text-xs font-mono uppercase text-slate-600 dark:text-zinc-400 mb-2">Company / Gym Name</label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    placeholder="Apex Fitness / BuildCorp"
+                    class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label for="topic" class="block text-xs font-mono uppercase text-slate-600 dark:text-zinc-400 mb-2">Solution of Interest *</label>
+                  <select
+                    id="topic"
+                    name="topic"
+                    class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="Gym Auto-Registration System">Gym Auto-Registration System</option>
+                    <option value="Tender AI (Construction Early Access)">Tender AI (Construction Early Access)</option>
+                    <option value="Custom AI Automation (Other Industry)">Custom AI Automation (Other Industry)</option>
+                    <option value="AI Consultation / Audit">AI Consultation / Workflow Audit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-mono uppercase text-slate-600 dark:text-zinc-400 mb-2">Project Details / Bottlenecks *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell us about your gym, construction tender workflow, or the manual process you want to automate..."
+                  class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition-all"
+              >
+                <span>Send Inquiry to Duko</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Confirmation Message Box -->
+            <div id="form-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 space-y-2">
+              <div class="flex items-center gap-2 font-semibold">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+                <span>Inquiry Received!</span>
+              </div>
+              <p class="text-xs leading-relaxed">
+                Thanks for reaching out to Duko. One of our two founding engineers will review your workflow details and respond within 12 hours.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 4h6a7 7 0 0 1 0 16H5V4z" />
+            <circle cx="11" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg text-slate-900 dark:text-white">DUKO</span>
+        <span class="text-xs text-slate-500 dark:text-zinc-500">— AI Automation Studio</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-500 dark:text-zinc-400">
+        <a href="#products" class="hover:text-slate-900 dark:hover:text-white transition-colors">Gym OS</a>
+        <a href="#products" class="hover:text-slate-900 dark:hover:text-white transition-colors">Tender AI</a>
+        <a href="#solutions" class="hover:text-slate-900 dark:hover:text-white transition-colors">Custom AI</a>
+        <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">Team</a>
+        <a href="#contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      </div>
+
+      <p class="text-xs text-slate-400 dark:text-zinc-500">
+        &copy; <span id="year"></span> Duko AI Agency. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= INTERACTIVE SCRIPTS ================= -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set Footer Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. LIGHT / DARK MODE TOGGLE LOGIC
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeThumb = document.getElementById('theme-toggle-thumb');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        themeThumb.classList.add('translate-x-7');
+        themeThumb.classList.remove('translate-x-0');
+      } else {
+        htmlEl.classList.remove('dark');
+        themeThumb.classList.remove('translate-x-7');
+        themeThumb.classList.add('translate-x-0');
+      }
+      localStorage.setItem('duko-theme', theme);
+    }
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('duko-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // 2. MOBILE NAVIGATION MENU
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 3. INTERACTIVE TERMINAL LOG SIMULATOR (HERO)
+    const sampleEvents = [
+      { type: 'text-emerald-400', msg: '✓ [GYM-REG] New member pass issued in 0.38s (ID + Waiver verified).' },
+      { type: 'text-indigo-400', msg: '⚡ [TENDER-AI] Risk scan complete: 2 compliance gaps highlighted.' },
+      { type: 'text-violet-400', msg: '🤖 [AGENT-OPS] Qualified inbound B2B lead & booked discovery call.' },
+      { type: 'text-amber-400', msg: '📄 [DOC-AI] Extracted 48 BOQ line-items into structured Excel.' },
+    ];
+    let eventIdx = 0;
+
+    document.getElementById('simulate-event-btn').addEventListener('click', () => {
+      const logsContainer = document.getElementById('terminal-logs');
+      const ev = sampleEvents[eventIdx % sampleEvents.length];
+      eventIdx++;
+
+      const p = document.createElement('p');
+      p.className = ev.type;
+      p.textContent = ev.msg;
+      logsContainer.prepend(p);
+      document.getElementById('log-timestamp').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    });
+
+    // 4. FLAGSHIP PRODUCTS TABS
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-zinc-950', 'shadow-sm');
+          b.classList.add('bg-white', 'dark:bg-zinc-900', 'text-slate-700', 'dark:text-zinc-300', 'border', 'border-slate-200', 'dark:border-zinc-800');
+        });
+
+        btn.classList.remove('bg-white', 'dark:bg-zinc-900', 'text-slate-700', 'dark:text-zinc-300', 'border', 'border-slate-200', 'dark:border-zinc-800');
+        btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-zinc-950', 'shadow-sm');
+
+        tabPanels.forEach(panel => {
+          panel.classList.add('hidden');
+        });
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+      });
+    });
+
+    // Simulate Gym Signup Animation
+    document.getElementById('run-gym-demo').addEventListener('click', () => {
+      const steps = document.querySelectorAll('.gym-step');
+      steps.forEach((step, idx) => {
+        step.classList.remove('border-emerald-500', 'ring-2', 'ring-emerald-500/30');
+        setTimeout(() => {
+          step.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/30');
+        }, idx * 350);
+      });
+    });
+
+    // Tender AI Waitlist Inline Form
+    document.getElementById('tender-waitlist-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('tender-waitlist-msg');
+      msgEl.textContent = '✓ You are on the priority Tender AI beta list! We will notify you with early pilot access.';
+      msgEl.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // 5. INTERACTIVE ROI CALCULATOR
+    const hoursSlider = document.getElementById('hours-slider');
+    const rateSlider = document.getElementById('rate-slider');
+    const hoursVal = document.getElementById('hours-value');
+    const rateVal = document.getElementById('rate-value');
+    const annualSavingsEl = document.getElementById('annual-savings');
+    const monthlyHoursEl = document.getElementById('monthly-hours');
+    const sectorBtns = document.querySelectorAll('.roi-sector-btn');
+
+    let efficiencyFactor = 0.80; // 80% time saved default
+
+    function updateROI() {
+      const weeklyHours = parseInt(hoursSlider.value, 10);
+      const hourlyRate = parseInt(rateSlider.value, 10);
+
+      hoursVal.textContent = weeklyHours;
+      rateVal.textContent = hourlyRate;
+
+      const reclaimedWeekly = weeklyHours * efficiencyFactor;
+      const reclaimedMonthly = Math.round(reclaimedWeekly * 4.33);
+      const annualSaved = Math.round(reclaimedWeekly * 52 * hourlyRate);
+
+      monthlyHoursEl.textContent = reclaimedMonthly;
+      annualSavingsEl.textContent = '$' + annualSaved.toLocaleString();
+    }
+
+    hoursSlider.addEventListener('input', updateROI);
+    rateSlider.addEventListener('input', updateROI);
+
+    sectorBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sectorBtns.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white');
+          b.classList.add('bg-slate-100', 'dark:bg-zinc-800', 'text-slate-700', 'dark:text-zinc-300');
+        });
+        btn.classList.remove('bg-slate-100', 'dark:bg-zinc-800', 'text-slate-700', 'dark:text-zinc-300');
+        btn.classList.add('bg-indigo-600', 'text-white');
+
+        const sector = btn.getAttribute('data-roi-sector');
+        if (sector === 'gym') efficiencyFactor = 0.88;
+        else if (sector === 'construction') efficiencyFactor = 0.82;
+        else efficiencyFactor = 0.78;
+        updateROI();
+      });
+    });
+
+    updateROI();
+
+    // 6. HELPER TO PRE-SELECT INQUIRY TOPIC
+    function selectInquiryTopic(topicName) {
+      const select = document.getElementById('topic');
+      if (select) select.value = topicName;
+    }
+
+    // 7. COPY EMAIL TO CLIPBOARD (IFRAME SAFE)
+    document.getElementById('copy-email-btn').addEventListener('click', function () {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'hello@duko.ai';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const originalText = this.textContent;
+      this.textContent = 'Copied!';
+      setTimeout(() => {
+        this.textContent = originalText;
+      }, 2000);
+    });
+
+    // 8. CONTACT FORM SUBMISSION HANDLER
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // 9. SCROLL REVEAL OBSERVER
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
